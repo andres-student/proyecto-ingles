@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Scroll Trap — A Blog About Social Media & You</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --cream: #ede8da;
+    --red: #c0392b;
+    --gold: #c9a84c;
+    --sage: #6b7c5e;
+    --muted: #7a7469;
+    --white: #fefefe;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NEWSPAPER HEADER ── */
+  .masthead {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 2rem 1rem 1.5rem;
+    border-bottom: 4px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 28px,
+      rgba(255,255,255,0.03) 28px, rgba(255,255,255,0.03) 29px
+    );
+  }
+  .masthead-top {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    position: relative;
+  }
+  .masthead h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -2px;
+    position: relative;
+  }
+  .masthead h1 span { color: var(--gold); font-style: italic; }
+  .masthead-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    margin-top: 1rem;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .masthead-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1rem auto;
+    width: 60%;
+    position: relative;
+  }
+
+  /* ── NAV ── */
+  .nav-bar {
+    background: var(--cream);
+    border-bottom: 2px solid var(--ink);
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 0.7rem 1rem;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-bar a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-bar a:hover { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+
+  /* ── HERO PULL QUOTE ── */
+  .hero {
+    max-width: 900px;
+    margin: 4rem auto 2rem;
+    padding: 0 2rem;
+    text-align: center;
+  }
+  .hero-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--red);
+    display: inline-block;
+    border-top: 2px solid var(--red);
+    border-bottom: 2px solid var(--red);
+    padding: 0.3rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+  }
+  .hero p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .byline {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 1.5rem;
+    border-top: 1px solid #ccc;
+    padding-top: 1rem;
+  }
+  .byline span { color: var(--gold); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--ink);
+  }
+  .divider-icon {
+    font-size: 1rem;
+    color: var(--gold);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* ── VOCABULARY BANNER ── */
+  .vocab-banner {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2.5rem 2rem;
+    overflow: hidden;
+  }
+  .vocab-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .vocab-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .vocab-card {
+    border: 1px solid #333;
+    padding: 0.8rem 1rem;
+    border-left: 3px solid var(--gold);
+    transition: background 0.2s;
+  }
+  .vocab-card:hover { background: #1a1a1a; }
+  .vocab-word {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .vocab-def {
+    font-size: 0.75rem;
+    color: #aaa;
+    margin-top: 0.3rem;
+    line-height: 1.4;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .section-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--cream);
+    -webkit-text-stroke: 2px var(--ink);
+    flex-shrink: 0;
+    user-select: none;
+  }
+  .section-title h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .section-title p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── IMAGE FULL WIDTH ── */
+  .img-block {
+    width: 100%;
+    border: 3px solid var(--ink);
+    margin: 2rem 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .img-block img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(20%) contrast(1.05);
+    transition: filter 0.4s;
+  }
+  .img-block:hover img { filter: grayscale(0%) contrast(1.1); }
+  .img-caption {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    padding: 0.5rem 1rem;
+    text-transform: uppercase;
+  }
+  .img-caption span { color: var(--gold); }
+
+  /* ── TWO COLUMN CARDS ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin: 2rem 0;
+  }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+  .advantage-card, .disadvantage-card {
+    padding: 1.8rem;
+    border: 2px solid var(--ink);
+    position: relative;
+  }
+  .advantage-card {
+    background: var(--white);
+    border-left: 6px solid var(--sage);
+  }
+  .disadvantage-card {
+    background: var(--white);
+    border-left: 6px solid var(--red);
+  }
+  .card-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 1rem;
+  }
+  .advantage-card .card-tag { background: var(--sage); color: white; }
+  .disadvantage-card .card-tag { background: var(--red); color: white; }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+  .card-body { font-size: 0.88rem; line-height: 1.75; color: #333; }
+
+  /* ── MODAL VERBS TABLE ── */
+  .modal-section {
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    padding: 2rem;
+    margin: 3rem 0;
+  }
+  .modal-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .modal-section-title::before {
+    content: '§';
+    color: var(--gold);
+    font-size: 1.8rem;
+  }
+
+  .modal-group { margin-bottom: 2rem; }
+  .modal-group-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    display: inline-block;
+    margin-bottom: 1rem;
+    color: white;
+  }
+  .label-obligation { background: #2c3e50; }
+  .label-prohibition { background: var(--red); }
+  .label-ability { background: var(--sage); }
+  .label-advice { background: #8e44ad; }
+  .label-necessity { background: #e67e22; }
+  .label-deduction { background: #2980b9; }
+
+  .modal-examples { display: flex; flex-direction: column; gap: 0.7rem; }
+  .modal-example {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  .modal-verb {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--ink);
+    color: var(--gold);
+    padding: 0.1rem 0.5rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .modal-sent { color: #1a1a1a; }
+  .modal-sent em { color: var(--red); font-style: normal; font-weight: 500; }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    border-left: 5px solid var(--gold);
+    padding: 1.5rem 2rem;
+    margin: 2.5rem 0;
+    background: var(--white);
+  }
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .pull-quote cite {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    display: block;
+    margin-top: 0.8rem;
+  }
+
+  /* ── PROSE ── */
+  .prose { font-size: 0.95rem; line-height: 1.85; color: #2a2a2a; }
+  .prose p { margin-bottom: 1.2rem; }
+  .prose strong { font-weight: 500; color: var(--ink); }
+  .prose .highlight { background: linear-gradient(120deg, transparent 0%, #ffeaa7 0%) no-repeat; background-size: 100% 40%; background-position: 0 85%; }
+
+  /* ── INFLUENCE SECTION ── */
+  .influence-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  @media (max-width: 640px) { .influence-grid { grid-template-columns: 1fr; } }
+
+  .inf-card {
+    border: 2px solid var(--ink);
+    padding: 1.5rem 1.2rem;
+    background: var(--white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .inf-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .inf-card.blue::before { background: #2980b9; }
+  .inf-card.orange::before { background: #e67e22; }
+  .inf-card.purple::before { background: #8e44ad; }
+  .inf-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .inf-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .inf-text { font-size: 0.8rem; line-height: 1.65; color: #555; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 3rem 1rem;
+    margin-top: 4rem;
+  }
+  footer h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #666;
+    margin-top: 1.5rem;
+  }
+  footer .footer-rule {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 1rem auto;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero, .vocab-banner, .main-wrap {
+    animation: fadeUp 0.7s ease both;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ MASTHEAD ══════════ -->
+<header class="masthead">
+  <div class="masthead-top">Est. 2025 &nbsp;·&nbsp; Digital Culture &nbsp;·&nbsp; English Grammar Edition</div>
+  <h1>THE <span>SCROLL</span> TRAP</h1>
+  <div class="masthead-rule"></div>
+  <div class="masthead-sub">A student blog on social media, influence & the language to talk about it</div>
+</header>
+
+<!-- ══════════ NAV ══════════ -->
+<nav class="nav-bar">
+  <a href="#advantages">Advantages</a>
+  <a href="#disadvantages">Disadvantages</a>
+  <a href="#influence">Influence</a>
+  <a href="#modals">Modal Verbs</a>
+  <a href="#vocabulary">Vocabulary</a>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-label">Featured Article</div>
+  <h2>Are We in Control of Our Screens, or Are Our Screens in Control of Us?</h2>
+  <p>Social media <strong>can</strong> connect millions of people across the globe — but it <strong>might</strong> also be quietly reshaping how we think, feel, and relate to one another. This blog explores both sides of the digital mirror.</p>
+  <div class="byline">By <span>A Student Writer</span> &nbsp;·&nbsp; English Language & Digital Media &nbsp;·&nbsp; 2025</div>
+</section>
+
+<div class="divider"><div class="divider-icon">✦ ✦ ✦</div></div>
+
+<!-- ══════════ VOCABULARY BANNER ══════════ -->
+<section class="vocab-banner" id="vocabulary">
+  <div class="vocab-inner">
+    <span class="vocab-label">📚 Vocabulary Learned — Key Terms for This Blog</span>
+    <div class="vocab-grid">
+      <div class="vocab-card">
+        <div class="vocab-word">Scrolling</div>
+        <div class="vocab-def">Moving continuously through content on a screen, often without a specific goal.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-word">Algorithm</div>
+        <div class="vocab-def">A set of rules a platform uses to decide what content you see.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-word">Influence</div>
+        <div class="vocab-def">The power to affect people's thoughts, decisions or behavior.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-word">Cyberbullying</div>
+        <div class="vocab-def">Harassment or bullying carried out through digital devices or platforms.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-word">Misinformation</div>
+        <div class="vocab-def">False or inaccurate information spread on the internet.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-word">Digital well-being</div>
+        <div class="vocab-def">A healthy and balanced relationship with technology and screens.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-word">Engagement</div>
+        <div class="vocab-def">Likes, comments, shares — how people interact with online content.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-word">Awareness</div>
+        <div class="vocab-def">Having knowledge or perception of something important.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-word">Addiction</div>
+        <div class="vocab-def">The inability to stop using something even when it causes harm.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-word">Content creator</div>
+        <div class="vocab-def">A person who produces videos, posts, or articles for online platforms.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-word">Privacy</div>
+        <div class="vocab-def">The right to keep personal information safe from others.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-word">Screen time</div>
+        <div class="vocab-def">The amount of time spent looking at a digital device.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MAIN CONTENT ══════════ -->
+<main class="main-wrap">
+
+  <!-- ── ADVANTAGES ── -->
+  <section id="advantages">
+    <div class="section-head">
+      <div class="section-number">01</div>
+      <div class="section-title">
+        <h3>The Bright Side: Advantages of Social Media</h3>
+        <p>Why we should embrace it — carefully</p>
+      </div>
+    </div>
+
+    <div class="img-block">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Above_Gotham.jpg/1280px-Above_Gotham.jpg"
+           onerror="this.src='https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=900'"
+           alt="People connected through social media">
+      <div class="img-caption"><span>Fig. 1</span> — Global connection: the world has never been more reachable</div>
+    </div>
+
+    <div class="prose">
+      <p>Social media <strong class="highlight">can</strong> be one of the most powerful communication tools ever invented. In seconds, a single post <strong>is able to</strong> reach thousands of people, creating movements, raising funds, and bringing communities together around shared causes.</p>
+      <p>Students and professionals <strong>are able to</strong> access free educational content from experts around the world. Small businesses <strong>can</strong> grow their audience without spending thousands on traditional advertising.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="advantage-card">
+        <span class="card-tag">✓ Connection</span>
+        <div class="card-title">Staying Close Across Distances</div>
+        <div class="card-body">Thanks to platforms like WhatsApp and Instagram, you <strong>can</strong> stay in touch with family and friends anywhere in the world in real time — something previous generations were never able to do so easily.</div>
+      </div>
+      <div class="advantage-card">
+        <span class="card-tag">✓ Information</span>
+        <div class="card-title">A World of Knowledge at Your Fingertips</div>
+        <div class="card-body">Anyone <strong>may</strong> find tutorials, news, academic discussions, and creative inspiration on YouTube, TikTok, or Twitter — often completely free. You <strong>might</strong> even learn a new language this way.</div>
+      </div>
+      <div class="advantage-card">
+        <span class="card-tag">✓ Opportunity</span>
+        <div class="card-title">Career & Business Growth</div>
+        <div class="card-body">LinkedIn users <strong>were able to</strong> find jobs and professional networks that simply didn't exist before social media. Entrepreneurs <strong>will be able to</strong> build entire companies using nothing but a phone and creativity.</div>
+      </div>
+      <div class="advantage-card">
+        <span class="card-tag">✓ Awareness</span>
+        <div class="card-title">Raising Voices for Social Change</div>
+        <div class="card-body">Movements like #MeToo and #BlackLivesMatter <strong>could</strong> spread globally because of social media. Citizens <strong>can</strong> now hold governments and corporations accountable in ways never seen before.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><div class="divider-icon">— —</div></div>
+
+  <!-- ── DISADVANTAGES ── -->
+  <section id="disadvantages">
+    <div class="section-head">
+      <div class="section-number">02</div>
+      <div class="section-title">
+        <h3>The Dark Side: Disadvantages & Risks</h3>
+        <p>What we mustn't ignore</p>
+      </div>
+    </div>
+
+    <div class="img-block">
+      <img src="https://images.unsplash.com/photo-1555421689-d68471e189f2?w=900"
+           onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Social_Media_Icons.jpg/640px-Social_Media_Icons.jpg'"
+           alt="Person isolated looking at phone">
+      <div class="img-caption"><span>Fig. 2</span> — The hidden cost: isolation disguised as connection</div>
+    </div>
+
+    <div class="pull-quote">
+      <p>"We might be the most connected generation in history — and yet, some studies suggest we could also be the loneliest."</p>
+      <cite>— Researchers on Digital Well-being, 2024</cite>
+    </div>
+
+    <div class="prose">
+      <p>You <strong>mustn't</strong> ignore the psychological effects of excessive social media use. Constant comparison with filtered, curated images <strong>may</strong> damage self-esteem, especially among teenagers.</p>
+      <p>Users <strong>ought to</strong> be aware that platforms are designed to be addictive. Their algorithms are engineered to keep you scrolling as long as possible — your attention is the product.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="disadvantage-card">
+        <span class="card-tag">✗ Mental Health</span>
+        <div class="card-title">Anxiety, Depression & Comparison</div>
+        <div class="card-body">Young people <strong>might not</strong> realize how deeply constant comparison affects their mental health. Research suggests heavy users <strong>may not</strong> be able to distinguish between real life and curated perfection online.</div>
+      </div>
+      <div class="disadvantage-card">
+        <span class="card-tag">✗ Misinformation</span>
+        <div class="card-title">Fake News Spreads Fast</div>
+        <div class="card-body">False information <strong>can</strong> travel six times faster than the truth online. You <strong>can't</strong> always trust what you read — critical thinking <strong>must</strong> be practiced every time you share something.</div>
+      </div>
+      <div class="disadvantage-card">
+        <span class="card-tag">✗ Privacy</span>
+        <div class="card-title">Your Data Is Not Private</div>
+        <div class="card-body">You <strong>mustn't</strong> share sensitive personal information on social platforms. Companies <strong>may</strong> use your data for advertising, and hackers <strong>could</strong> exploit weak privacy settings.</div>
+      </div>
+      <div class="disadvantage-card">
+        <span class="card-tag">✗ Addiction</span>
+        <div class="card-title">The Scroll That Never Ends</div>
+        <div class="card-body">Heavy users <strong>can't</strong> disconnect easily. They <strong>had better</strong> set screen time limits before the habit becomes unmanageable. Studies show that addictive scrolling <strong>might</strong> reduce attention spans significantly.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><div class="divider-icon">✦ ✦ ✦</div></div>
+
+  <!-- ── INFLUENCE ── -->
+  <section id="influence">
+    <div class="section-head">
+      <div class="section-number">03</div>
+      <div class="section-title">
+        <h3>Social Media's Influence on Society</h3>
+        <p>How it shapes what we think, buy, and believe</p>
+      </div>
+    </div>
+
+    <div class="img-block">
+      <img src="https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=900"
+           onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Influencer_instagram.jpg/640px-Influencer_instagram.jpg'"
+           alt="Influencer culture and social media">
+      <div class="img-caption"><span>Fig. 3</span> — The Influencer Economy: where attention becomes currency</div>
+    </div>
+
+    <div class="influence-grid">
+      <div class="inf-card blue">
+        <div class="inf-icon">🏛️</div>
+        <div class="inf-title">Political Influence</div>
+        <div class="inf-text">Social media <strong>may</strong> shape elections and public opinion. Users <strong>ought to</strong> fact-check political content before sharing, as it <strong>could</strong> be misleading.</div>
+      </div>
+      <div class="inf-card orange">
+        <div class="inf-icon">🛍️</div>
+        <div class="inf-title">Consumer Behavior</div>
+        <div class="inf-text">Influencers <strong>can</strong> convince millions to buy a product overnight. Consumers <strong>should</strong> question whether recommendations are genuine or paid promotions.</div>
+      </div>
+      <div class="inf-card purple">
+        <div class="inf-icon">🧠</div>
+        <div class="inf-title">Cultural Trends</div>
+        <div class="inf-text">A single viral video <strong>might</strong> create a global trend in hours. Young people especially <strong>may not</strong> realize how much their tastes and values are being shaped by platforms.</div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>You <strong>don't have to</strong> be a passive consumer of content. You <strong>are able to</strong> choose who to follow, what to engage with, and when to step away from your device. Digital literacy — understanding how these platforms work — <strong>has to</strong> be taught in schools.</p>
+      <p>Parents <strong>should</strong> talk to their children about online safety. Young users <strong>needn't</strong> share their location or personal details publicly. Everyone <strong>ought to</strong> remember: what you post online <strong>can</strong> stay there forever.</p>
+    </div>
+  </section>
+
+  <div class="divider"><div class="divider-icon">§</div></div>
+
+  <!-- ── MODAL VERBS ── -->
+  <section id="modals">
+    <div class="section-head">
+      <div class="section-number">04</div>
+      <div class="section-title">
+        <h3>Modal Verbs in Action</h3>
+        <p>Grammar used throughout this blog — classified by function</p>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-title">Modal Verb Reference Guide</div>
+
+      <!-- OBLIGATION -->
+      <div class="modal-group">
+        <span class="modal-group-label label-obligation">⚑ Obligation — Must / Have to / Need to</span>
+        <div class="modal-examples">
+          <div class="modal-example">
+            <span class="modal-verb">MUST</span>
+            <span class="modal-sent">You <em>must</em> think critically before sharing information online.</span>
+          </div>
+          <div class="modal-example">
+            <span class="modal-verb">HAVE TO</span>
+            <span class="modal-sent">Digital literacy <em>has to</em> be taught in every school today.</span>
+          </div>
+          <div class="modal-example">
+            <span class="modal-verb">NEED TO</span>
+            <span class="modal-sent">Users <em>need to</em> protect their passwords and personal data.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROHIBITION -->
+      <div class="modal-group">
+        <span class="modal-group-label label-prohibition">⊘ Prohibition — Mustn't / Can't</span>
+        <div class="modal-examples">
+          <div class="modal-example">
+            <span class="modal-verb">MUSTN'T</span>
+            <span class="modal-sent">You <em>mustn't</em> share personal data or location with strangers online.</span>
+          </div>
+          <div class="modal-example">
+            <span class="modal-verb">CAN'T</span>
+            <span class="modal-sent">You <em>can't</em> always trust everything you read on social media.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABILITY -->
+      <div class="modal-group">
+        <span class="modal-group-label label-ability">◈ Ability — Can / Could / Was-Were able to / Am-Is-Are able to / Will be able to</span>
+        <div class="modal-examples">
+          <div class="modal-example">
+            <span class="modal-verb">CAN</span>
+            <span class="modal-sent">Social media <em>can</em> connect people across continents instantly.</span>
+          </div>
+          <div class="modal-example">
+            <span class="modal-verb">COULD</span>
+            <span class="modal-sent">Before smartphones, people <em>could</em> only share news with those physically near them.</span>
+          </div>
+          <div class="modal-example">
+            <span class="modal-verb">WAS/WERE ABLE TO</span>
+            <span class="modal-sent">Activists <em>were able to</em> organize global protests through Twitter.</span>
+          </div>
+          <div class="modal-example">
+            <span class="modal-verb">AM/IS/ARE ABLE TO</span>
+            <span class="modal-sent">Anyone today <em>is able to</em> broadcast live to thousands of followers.</span>
+          </div>
+          <div class="modal-example">
+            <span class="modal-verb">WILL BE ABLE TO</span>
+            <span class="modal-sent">Future generations <em>will be able to</em> build entire careers online.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADVICE -->
+      <div class="modal-group">
+        <span class="modal-group-label label-advice">💡 Advice — Should / Should not / Had better / Ought to</span>
+        <div class="modal-examples">
+          <div class="modal-example">
+            <span class="modal-verb">SHOULD</span>
+            <span class="modal-sent">You <em>should</em> take regular breaks from your phone to protect your mental health.</span>
+          </div>
+          <div class="modal-example">
+            <span class="modal-verb">SHOULD NOT</span>
+            <span class="modal-sent">You <em>should not</em> believe everything an influencer promotes — it may be paid.</span>
+          </div>
+          <div class="modal-example">
+            <span class="modal-verb">HAD BETTER</span>
+            <span class="modal-sent">You <em>had better</em> check your privacy settings before posting personal photos.</span>
+          </div>
+          <div class="modal-example">
+            <span class="modal-verb">OUGHT TO</span>
+            <span class="modal-sent">Parents <em>ought to</em> monitor their children's screen time and online activity.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NECESSITY (lack of) -->
+      <div class="modal-group">
+        <span class="modal-group-label label-necessity">✓ No Necessity — Don't need to / Don't have to / Needn't</span>
+        <div class="modal-examples">
+          <div class="modal-example">
+            <span class="modal-verb">DON'T NEED TO</span>
+            <span class="modal-sent">You <em>don't need to</em> post every moment of your life to feel validated.</span>
+          </div>
+          <div class="modal-example">
+            <span class="modal-verb">DON'T HAVE TO</span>
+            <span class="modal-sent">You <em>don't have to</em> follow trends just because everyone else does.</span>
+          </div>
+          <div class="modal-example">
+            <span class="modal-verb">NEEDN'T</span>
+            <span class="modal-sent">Young people <em>needn't</em> share their location on every platform they use.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEDUCTIONS -->
+      <div class="modal-group">
+        <span class="modal-group-label label-deduction">🔍 Deducciones del Presente o Futuro — May / Might / Could / May not / Might not / Can't / Must</span>
+        <div class="modal-examples">
+          <div class="modal-example">
+            <span class="modal-verb">MAY</span>
+            <span class="modal-sent">Excessive screen time <em>may</em> be linked to anxiety in teenagers.</span>
+          </div>
+          <div class="modal-example">
+            <span class="modal-verb">MIGHT</span>
+            <span class="modal-sent">Algorithms <em>might</em> be showing you only content that confirms your existing views.</span>
+          </div>
+          <div class="modal-example">
+            <span class="modal-verb">COULD</span>
+            <span class="modal-sent">Social media <em>could</em> be influencing elections more than we realize.</span>
+          </div>
+          <div class="modal-example">
+            <span class="modal-verb">MAY NOT</span>
+            <span class="modal-sent">Users <em>may not</em> fully understand how their data is being collected and sold.</span>
+          </div>
+          <div class="modal-example">
+            <span class="modal-verb">MIGHT NOT</span>
+            <span class="modal-sent">Young people <em>might not</em> realize that online addiction is a real condition.</span>
+          </div>
+          <div class="modal-example">
+            <span class="modal-verb">CAN'T (neg.)</span>
+            <span class="modal-sent">That viral post <em>can't</em> be true — there is no credible source to support it.</span>
+          </div>
+          <div class="modal-example">
+            <span class="modal-verb">MUST</span>
+            <span class="modal-sent">She posts every hour — she <em>must</em> be completely addicted to social media.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── CONCLUSION ── -->
+  <div class="divider"><div class="divider-icon">✦</div></div>
+
+  <section>
+    <div class="section-head">
+      <div class="section-number">05</div>
+      <div class="section-title">
+        <h3>Final Thoughts: The Choice Is Yours</h3>
+        <p>A call for mindful, intentional digital life</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Social media is neither a villain nor a savior — it is a mirror of human behavior. It <strong>can</strong> connect, educate, and empower. But it <strong>might</strong> also isolate, misinform, and exhaust. The difference lies in how you choose to use it.</p>
+      <p>You <strong>don't have to</strong> quit social media entirely — but you <strong>ought to</strong> use it with intention. You <strong>should</strong> ask yourself: <em>Am I using this platform, or is it using me?</em> You <strong>must</strong> take control of your digital habits before your screen time takes control of you.</p>
+      <p>The world <strong>will be able to</strong> use these platforms for great good — if we <strong>can</strong> learn to be responsible digital citizens. And that learning? It starts right here, with conversations like this one.</p>
+    </div>
+
+    <div class="pull-quote">
+      <p>"You <strong>had better</strong> scroll with purpose — because the algorithm will always scroll for you."</p>
+      <cite>— The Scroll Trap Blog, 2025</cite>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <h4>The Scroll Trap</h4>
+  <div class="footer-rule"></div>
+  <div style="font-family:'DM Sans',sans-serif; font-size:0.85rem; color:#aaa; max-width:500px; margin:0 auto; line-height:1.7;">
+    A student blog exploring social media, its advantages, disadvantages, and influence — written with modal verbs, vocabulary, and critical thinking.
+  </div>
+  <p>© 2025 The Scroll Trap · English Language Blog · All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
